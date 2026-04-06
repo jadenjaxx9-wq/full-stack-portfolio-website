@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Jaden M | Full Stack Portfolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0f2b3d, #1e4a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* Buttons & sections */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-highlight {
+            color: #2563eb;
+            border-bottom: 3px solid #2563eb;
+            display: inline-block;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #334155;
+            margin: 1.5rem 0;
+            max-width: 550px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-number {
+            font-weight: 800;
+            font-size: 1.7rem;
+            color: #0f172a;
+        }
+        .hero-avatar {
+            flex: 0.7;
+            display: flex;
+            justify-content: center;
+        }
+        .avatar-card {
+            background: white;
+            border-radius: 3rem;
+            padding: 1rem 2rem;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .avatar-icon {
+            font-size: 5rem;
+            color: #1e4a6e;
+        }
+        .info-line {
+            margin: 0.7rem 0;
+            font-weight: 500;
+        }
+
+        /* Cards for skills / projects */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .skill-card {
+            background: white;
+            padding: 1.2rem 1.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+            flex: 1 1 140px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .skill-card i {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: #2563eb;
+        }
+        .skill-card:hover {
+            transform: translateY(-4px);
+            border-color: #b9d0f8;
+            box-shadow: 0 12px 20px -12px rgba(0,0,0,0.1);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            transition: all 0.25s;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.05);
+        }
+        .project-card i {
+            font-size: 2.2rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .tag {
+            background: #eef2ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        /* Contact & footer */
+        .contact-info {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .contact-detail i {
+            font-size: 2rem;
+            color: #2563eb;
+        }
+        .btn {
+            background: #0f172a;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #1e293b;
+            transform: scale(0.98);
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                text-align: center;
+                display: block;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .contact-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        .resume-btn {
+            background: #2563eb;
+            margin-left: 0;
+            margin-top: 0.5rem;
+        }
+        .inline-icon {
+            margin-right: 6px;
+        }
+        .badge-light {
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <h1>Jaden M</h1>
+            <span>Full Stack Developer | BCA</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section / Home -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-code"></i> Full Stack Portfolio
+            </div>
+            <h1>Hi, I'm <span class="hero-highlight">Jaden M</span><br>BCA Student & Developer</h1>
+            <p class="hero-desc">
+                Building robust web applications from frontend finesse to backend logic. 
+                Passionate about clean code, modern stacks, and delivering value.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">10+</span>
+                    <span>Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3+</span>
+                    <span>Frameworks</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">Full Stack</span>
+                    <span>Expertise</span>
+                </div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="#contact" class="btn" style="background:#2563eb;">Get in touch <i class="fas fa-arrow-right inline-icon"></i></a>
+                <a href="#projects" class="btn" style="background:transparent; color:#1e293b; border:1px solid #cbd5e1; margin-left: 1rem;">View work</a>
+            </div>
+        </div>
+        <div class="hero-avatar">
+            <div class="avatar-card">
+                <i class="fas fa-user-circle avatar-icon"></i>
+                <div class="info-line"><strong>Jaden M</strong></div>
+                <div class="info-line"><i class="fas fa-id-card"></i> Roll No: 25BCAA32</div>
+                <div class="info-line"><i class="fas fa-envelope"></i> 25bcaa32@kristujayanti.com</div>
+                <div class="info-line"><i class="fas fa-university"></i> Kristu Jayanti University</div>
+                <div class="badge-light" style="margin-top: 10px;"><i class="fas fa-graduation-cap"></i> BCA · Full Stack Track</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">Technical Arsenal</h2>
+        <div class="skills-grid">
+            <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3 / Tailwind</div>
+            <div class="skill-card"><i class="fab fa-js"></i> JavaScript (ES6+)</div>
+            <div class="skill-card"><i class="fab fa-react"></i> React.js</div>
+            <div class="skill-card"><i class="fab fa-node"></i> Node.js</div>
+            <div class="skill-card"><i class="fas fa-database"></i> MongoDB</div>
+            <div class="skill-card"><i class="fas fa-server"></i> Express.js</div>
+            <div class="skill-card"><i class="fab fa-git-alt"></i> Git & GitHub</div>
+            <div class="skill-card"><i class="fas fa-cloud"></i> REST APIs</div>
+        </div>
+        <!-- extra soft skills row -->
+        <div style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+            <span class="badge-light"><i class="fas fa-users"></i> Team Collaboration</span>
+            <span class="badge-light"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
+            <span class="badge-light"><i class="fas fa-brain"></i> Problem Solving</span>
+            <span class="badge-light"><i class="fas fa-code-branch"></i> Agile Methodologies</span>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section (Full Stack Focus) -->
+<section id="projects" style="background: #f8fafc;">
+    <div class="container">
+        <h2 class="section-title">Featured Full Stack Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <i class="fas fa-store"></i>
+                <h3>E‑Commerce Hub</h3>
+                <p>MERN stack application with JWT auth, product filtering, cart & order management. Integrated Stripe payment sandbox.</p>
+                <div class="project-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">Express</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-chalkboard-user"></i>
+                <h3>Student Dashboard</h3>
+                <p>Full-stack platform for assignment submission, grades, and real-time announcements. Role-based access (Admin/Student).</p>
+                <div class="project-tags">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">Prisma</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Tailwind</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-tasks"></i>
+                <h3>DevCollab Hub</h3>
+                <p>Collaborative task manager with real-time updates using Socket.io, user auth, and kanban board. Deployed on Render.</p>
+                <div class="project-tags">
+                    <span class="tag">Express</span>
+                    <span class="tag">Socket.io</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">JWT</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <i class="fas fa-cloud-sun"></i>
+                <h3>WeatherWise API</h3>
+                <p>RESTful API service with caching, integrated with third-party weather API and frontend dashboard using Chart.js.</p>
+                <div class="project-tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Axios</span>
+                    <span class="tag">Redis</span>
+                    <span class="tag">EJS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education & Extra Section -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Education & Journey</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 1.5rem;">
+            <div style="flex:1; background: white; border-radius: 1.5rem; padding: 1.8rem; border:1px solid #e2e8f0;">
+                <i class="fas fa-university" style="font-size: 2rem; color:#2563eb;"></i>
+                <h3 style="margin: 1rem 0 0.5rem;">Kristu Jayanti University</h3>
+                <p><strong>Bachelor of Computer Applications (BCA)</strong><br>Roll Number: 25BCAA32 | Current Year: 2nd Year (2025–2028)</p>
+                <p style="margin-top: 1rem;"><i class="fas fa-trophy"></i> Academic Excellence Award - 2025 | Full Stack specialization track</p>
+                <p><i class="fas fa-code"></i> Completed certifications: Meta Frontend, MongoDB Dev, Node.js Masterclass</p>
+            </div>
+            <div style="flex:1; background: white; border-radius: 1.5rem; padding: 1.8rem; border:1px solid #e2e8f0;">
+                <i class="fas fa-laptop-code" style="font-size: 2rem; color:#2563eb;"></i>
+                <h3 style="margin: 1rem 0 0.5rem;">Coding & Achievements</h3>
+                <ul style="margin-left: 1.2rem; line-height: 1.8;">
+                    <li>🏆 Winner - HackVerse 2025 (Full Stack track)</li>
+                    <li>📜 Published open-source contributions to 5+ repos</li>
+                    <li>🚀 Built 10+ full-stack web applications for campus clubs</li>
+                    <li>📊 Mentor for Web Dev bootcamp (50+ students)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" style="background: #ffffff;">
+    <div class="container">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-info">
+            <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Official Email</strong><br>
+                    <a href="mailto:25bcaa32@kristujayanti.com" style="color:#2563eb; text-decoration: none;">25bcaa32@kristujayanti.com</a>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <i class="fab fa-github"></i>
+                <div>
+                    <strong>GitHub</strong><br>
+                    <span>github.com/jadenm-dev</span>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <i class="fab fa-linkedin"></i>
+                <div>
+                    <strong>LinkedIn</strong><br>
+                    <span>linkedin.com/in/jaden-m</span>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <strong>Contact (Campus)</strong><br>
+                    <span>+91 98765 43210</span>
+                </div>
+            </div>
+        </div>
+        <!-- simple contact form idea -->
+        <div style="margin-top: 2rem; background: #f1f5f9; border-radius: 2rem; padding: 2rem;">
+            <h3 style="margin-bottom: 1rem;">Send a message <i class="fas fa-paper-plane"></i></h3>
+            <form id="demo-contact" style="display: flex; flex-wrap: wrap; gap: 1rem;">
+                <input type="text" placeholder="Your Name" style="flex:1; padding: 0.8rem; border-radius: 60px; border:1px solid #cbd5e1; outline: none;">
+                <input type="email" placeholder="Email address" style="flex:1; padding: 0.8rem; border-radius: 60px; border:1px solid #cbd5e1; outline: none;">
+                <input type="text" placeholder="Subject" style="flex:2; padding: 0.8rem; border-radius: 60px; border:1px solid #cbd5e1; outline: none;">
+                <button type="button" class="btn" id="mockSendBtn" style="background:#2563eb;">Send <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <p id="formFeedback" style="margin-top: 1rem; font-size: 0.85rem; color:#2c5e2e;"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Jaden M | Roll No: 25BCAA32 | Kristu Jayanti University — Full Stack Portfolio</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;"><i class="fas fa-heart" style="color:#ef4444;"></i> Built with HTML/CSS/JS | Modern Full Stack Identity</p>
+    </div>
+</footer>
+
+<!-- tiny interactive js for mock form -->
+<script>
+    document.getElementById('mockSendBtn')?.addEventListener('click', function() {
+        const feedback = document.getElementById('formFeedback');
+        if(feedback) {
+            feedback.innerHTML = "✨ Thanks for reaching out! Jaden will get back to you soon. (demo)";
+            setTimeout(() => {
+                feedback.innerHTML = "";
+            }, 3000);
+        }
+        // clear inputs optionally
+        const inputs = document.querySelectorAll('#demo-contact input');
+        inputs.forEach(inp => inp.value = '');
+    });
+
+    // smooth scroll for nav links
+    document.querySelectorAll('.nav-links a, .btn[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId && targetId !== "#" && targetId.startsWith('#')) {
+                e.preventDefault();
+                const targetElem = document.querySelector(targetId);
+                if(targetElem) {
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+    // small highlight for contact buttons
+    const contactBtn = document.querySelector('a[href="#contact"]');
+    if(contactBtn) {
+        contactBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+</script>
+</body>
+</html>
